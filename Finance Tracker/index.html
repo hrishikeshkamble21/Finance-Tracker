@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault | Premium Finance Suite</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <!-- VIEW 1: WELCOME/LANDING -->
+    <section id="welcome-view" class="view">
+        <div class="hero-content">
+            <div class="badge">Fintech Innovation 2026</div>
+            <h1 class="hero-title">Master Your Money with <span class="gradient-text">Vault.</span></h1>
+            <p class="hero-subtitle">Experience the next generation of personal finance. Track expenses, analyze spending, and secure your future with glassmorphic elegance.</p>
+            <div class="hero-btns">
+                <button class="btn-primary" onclick="app.navigate('auth', 'signup')">Get Started Free</button>
+                <button class="btn-outline" onclick="app.navigate('auth', 'login')">Sign In</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-sphere"></div>
+            <div class="orbit"></div>
+        </div>
+    </section>
+
+    <!-- VIEW 2: AUTH (LOGIN/SIGNUP) -->
+    <section id="auth-view" class="view hidden">
+        <div class="auth-card glass">
+            <h1 class="logo">VAULT<span>.</span></h1>
+            <p id="auth-subtitle" class="dim">Please enter your details.</p>
+            <form id="auth-form">
+                <div class="input-group" id="name-group">
+                    <label>Full Name</label>
+                    <input type="text" id="auth-name" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="auth-email" placeholder="name@email.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="auth-pass" placeholder="••••••••" required>
+                </div>
+                <button type="submit" id="auth-btn" class="btn-primary">Continue</button>
+            </form>
+            <p class="auth-toggle">
+                <span id="toggle-text">Already have an account?</span> 
+                <a href="#" onclick="app.toggleAuthMode()">Sign In</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- VIEW 3: DASHBOARD -->
+    <section id="dashboard-view" class="view hidden">
+        <aside class="sidebar glass">
+            <div class="sidebar-header">
+                <h2 class="logo">Finance Tracker<span>.</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" onclick="app.switchTab('home')">
+                    <i class="ph ph-house"></i> <span>Overview</span>
+                </button>
+                <button class="nav-item" onclick="app.switchTab('history')">
+                    <i class="ph ph-clock-counter-clockwise"></i> <span>History</span>
+                </button>
+                <button class="nav-item" onclick="app.switchTab('settings')">
+                    <i class="ph ph-gear"></i> <span>Settings</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button onclick="app.logout()" class="logout-link">
+                    <i class="ph ph-sign-out"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="header-title">
+                    <h2 id="tab-title">Overview</h2>
+                    <p class="dim" id="user-name-display">Welcome back, User</p>
+                </div>
+                <div class="user-profile">
+                    <span id="user-name" class="hidden">User</span>
+                    <div class="avatar"></div>
+                </div>
+            </header>
+
+            <div id="home-tab" class="tab-pane">
+                <div class="stat-grid">
+                    <div class="stat-card glass accent">
+                        <p>Total Balance</p>
+                        <h2 id="total-balance">$0.00</h2>
+                    </div>
+                    <div class="stat-card glass">
+                        <p>Total Expenses</p>
+                        <h2 id="total-expense" style="color: #f43f5e;">$0.00</h2>
+                    </div>
+                </div>
+                
+                <div class="dashboard-body">
+                    <div class="card glass">
+                        <h3>Analytics</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="expenseChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card glass">
+                        <h3>Quick Action</h3>
+                        <form id="trans-form" class="refined-form">
+                            <div class="form-group">
+                                <input type="text" id="t-desc" placeholder="Label (e.g. Coffee)" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="number" id="t-amt" placeholder="Amount" required>
+                            </div>
+                            <div class="form-group">
+                                <select id="t-cat">
+                                    <option value="income">Income</option>
+                                    <option value="food">Food</option>
+                                    <option value="bills">Bills</option>
+                                    <option value="shopping">Shopping</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary full-width">Record</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="history-tab" class="tab-pane hidden">
+                <div class="card glass">
+                    <h3>All Transactions</h3>
+                    <ul id="history-list"></ul>
+                </div>
+            </div>
+            
+            <div id="settings-tab" class="tab-pane hidden">
+                <div class="card glass">
+                    <h3>Settings</h3>
+                    <p class="dim">Account preferences and security settings.</p>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
